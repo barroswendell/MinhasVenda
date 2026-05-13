@@ -1,5 +1,6 @@
 using System.Globalization;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc.Authorization;
 using MinhasVenda.Application.DependencyInjection;
@@ -7,10 +8,23 @@ using MinhasVenda.Infrastructure.Data;
 using MinhasVenda.Infrastructure.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
+var portaRender = Environment.GetEnvironmentVariable("PORT");
+
+if (!string.IsNullOrWhiteSpace(portaRender))
+{
+    builder.WebHost.UseUrls($"http://0.0.0.0:{portaRender}");
+}
 
 builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
 builder.Logging.AddDebug();
+
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.KnownNetworks.Clear();
+    options.KnownProxies.Clear();
+});
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
@@ -39,6 +53,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+app.UseForwardedHeaders();
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
@@ -57,13 +72,6 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Dashboard}/{action=Index}/{id?}");
 
-try
-{
-    await AdminSeed.GarantirUsuarioAdminAsync(app.Services);
-}
-catch (Exception ex)
-{
-    app.Logger.LogWarning(ex, "Nao foi possivel verificar o usuario administrador inicial no startup.");
-}
+await DatabaseInitializer.InicializarAsync(app.Services);
 
 app.Run();

@@ -21,6 +21,15 @@ public class MinhasVendaDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(MinhasVendaDbContext).Assembly);
+
+        foreach (var property in modelBuilder.Model
+                     .GetEntityTypes()
+                     .SelectMany(entity => entity.GetProperties())
+                     .Where(property => property.ClrType == typeof(DateTime) || property.ClrType == typeof(DateTime?)))
+        {
+            property.SetColumnType("timestamp without time zone");
+        }
+
         base.OnModelCreating(modelBuilder);
     }
 

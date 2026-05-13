@@ -7,7 +7,9 @@ Sistema simples de controle financeiro para vendas, emprestimos em dinheiro e ca
 - .NET 8
 - ASP.NET Core MVC
 - Entity Framework Core
-- SQL Server
+- PostgreSQL
+- Supabase
+- Render
 - Bootstrap
 - JavaScript separado por modulo
 - DDD, Repository Pattern, Service Layer e Injecao de Dependencia
@@ -44,20 +46,27 @@ MinhasVenda
 
 ## Banco de dados
 
-A connection string esta em `MinhasVenda.Web/appsettings.json`:
+O projeto foi preparado para PostgreSQL. Em desenvolvimento, a connection string padrao esta em `MinhasVenda.Web/appsettings.json`:
 
 ```json
-"DefaultConnection": "Server=localhost\\SQLEXPRESS;Database=MinhasVendaDb;Trusted_Connection=True;TrustServerCertificate=True;Encrypt=False;"
+"DefaultConnection": "Host=localhost;Port=5432;Database=MinhasVendaDb;Username=postgres;Password=postgres;Include Error Detail=true"
 ```
 
-Para atualizar o banco:
+Em producao, configure a variavel de ambiente:
 
-```bash
-dotnet tool restore
-dotnet tool run dotnet-ef database update --project MinhasVenda.Infrastructure/MinhasVenda.Infrastructure.csproj --startup-project MinhasVenda.Web/MinhasVenda.Web.csproj --context MinhasVendaDbContext
+```text
+ConnectionStrings__DefaultConnection
 ```
 
-## Como executar
+Exemplo para Supabase usando Session Pooler:
+
+```text
+Host=aws-0-SA-REGIAO.pooler.supabase.com;Port=5432;Database=postgres;Username=postgres.SEUREF;Password=SUA_SENHA_DO_BANCO;SSL Mode=Require;Trust Server Certificate=true
+```
+
+O sistema aplica as migrations automaticamente ao iniciar e cria o usuario administrador inicial se ele ainda nao existir.
+
+## Como executar localmente
 
 ```bash
 dotnet restore
@@ -69,10 +78,25 @@ A tela inicial e o Dashboard. O sistema exige login.
 
 ## Acesso inicial
 
-O usuario administrador inicial e criado automaticamente quando o sistema inicia e o banco ja esta atualizado.
-
 - Usuario: `admin`
 - Senha: `Admin@123`
+
+## Deploy no Render com Supabase
+
+1. Crie um projeto no Supabase.
+2. No painel do Supabase, clique em `Connect` e copie a connection string do `Session Pooler`.
+3. Converta para o formato do Npgsql, usando `Host`, `Port`, `Database`, `Username`, `Password`, `SSL Mode` e `Trust Server Certificate`.
+4. Suba este repositorio para GitHub.
+5. No Render, crie um `Web Service` usando Docker ou importe o `render.yaml`.
+6. Configure a variavel `ConnectionStrings__DefaultConnection` com a connection string do Supabase.
+7. Configure `ASPNETCORE_ENVIRONMENT` como `Production`.
+8. Faça o deploy.
+
+Arquivos de deploy incluidos:
+
+- `Dockerfile`
+- `.dockerignore`
+- `render.yaml`
 
 ## Modulos
 

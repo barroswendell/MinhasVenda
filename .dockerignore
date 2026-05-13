@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+.git/
+.vs/
+.config/
+app-err.log
+app-out.log
+artifacts/
+*.log
+*.user
+*.suo
