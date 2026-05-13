@@ -1,0 +1,23 @@
+@model CartaoEmprestadoViewModel
+@{
+    ViewData["Title"] = "Registrar uso de cartao";
+}
+
+<div class="page-title"><h1 class="h3 mb-0">Registrar uso de cartao</h1></div>
+<div class="card summary-card form-shell">
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <partial name="_FormCartaoEmprestado" model="Model" />
+            <div class="mt-4 d-grid d-sm-flex gap-2">
+                <button type="submit" class="btn btn-primary">Salvar</button>
+                <a class="btn btn-outline-secondary" asp-action="Index">Voltar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/cartaoEmprestado/cartaoEmprestado.js" asp-append-version="true"></script>
+}

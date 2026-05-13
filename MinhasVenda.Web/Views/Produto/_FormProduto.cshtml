@@ -1,0 +1,19 @@
+@model ProdutoViewModel
+
+<div class="row g-3">
+    <div class="col-12 col-md-8">
+        <label asp-for="Nome" class="form-label"></label>
+        <input asp-for="Nome" class="form-control" />
+        <span asp-validation-for="Nome" class="text-danger"></span>
+    </div>
+    <div class="col-12 col-md-4">
+        <label asp-for="ValorSugerido" class="form-label"></label>
+        <input asp-for="ValorSugerido" class="form-control" />
+        <span asp-validation-for="ValorSugerido" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Observacao" class="form-label"></label>
+        <textarea asp-for="Observacao" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Observacao" class="text-danger"></span>
+    </div>
+</div>

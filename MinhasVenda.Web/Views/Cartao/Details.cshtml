@@ -1,0 +1,23 @@
+@model CartaoViewModel
+@{
+    ViewData["Title"] = "Detalhes do cartao";
+}
+
+<div class="page-title">
+    <h1 class="h3 mb-0">Detalhes do cartao</h1>
+    <a class="btn btn-outline-primary" asp-action="Edit" asp-route-id="@Model.Id">Editar</a>
+</div>
+
+<div class="card summary-card form-shell">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Nome</dt><dd class="col-sm-9">@Model.NomeCartao</dd>
+            <dt class="col-sm-3">Bandeira</dt><dd class="col-sm-9">@Model.Bandeira</dd>
+            <dt class="col-sm-3">Limite</dt><dd class="col-sm-9">@Model.Limite.ToString("C")</dd>
+            <dt class="col-sm-3">Fechamento</dt><dd class="col-sm-9">Dia @Model.DiaFechamento</dd>
+            <dt class="col-sm-3">Vencimento</dt><dd class="col-sm-9">Dia @Model.DiaVencimento</dd>
+            <dt class="col-sm-3">Observacao</dt><dd class="col-sm-9">@Model.Observacao</dd>
+        </dl>
+    </div>
+</div>
+<a class="btn btn-outline-secondary mt-3" asp-action="Index">Voltar</a>

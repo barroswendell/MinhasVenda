@@ -1,0 +1,27 @@
+@model VendaViewModel
+@{
+    ViewData["Title"] = "Detalhes da venda";
+}
+
+<div class="page-title">
+    <h1 class="h3 mb-0">Detalhes da venda</h1>
+    <a class="btn btn-outline-success" asp-action="RegistrarPagamento" asp-route-id="@Model.Id">Registrar pagamento</a>
+</div>
+
+<div class="card summary-card form-shell">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Cliente</dt><dd class="col-sm-9">@Model.ClienteNome</dd>
+            <dt class="col-sm-3">Produto</dt><dd class="col-sm-9">@Model.ProdutoNome</dd>
+            <dt class="col-sm-3">Valor total</dt><dd class="col-sm-9">@Model.ValorTotal.ToString("C")</dd>
+            <dt class="col-sm-3">Valor pago</dt><dd class="col-sm-9">@Model.ValorPago.ToString("C")</dd>
+            <dt class="col-sm-3">Restante</dt><dd class="col-sm-9">@Model.ValorRestante.ToString("C")</dd>
+            <dt class="col-sm-3">Forma</dt><dd class="col-sm-9">@Model.FormaPagamento</dd>
+            <dt class="col-sm-3">Venda</dt><dd class="col-sm-9">@Model.DataVenda.ToShortDateString()</dd>
+            <dt class="col-sm-3">Vencimento</dt><dd class="col-sm-9">@Model.DataVencimento.ToShortDateString()</dd>
+            <dt class="col-sm-3">Status</dt><dd class="col-sm-9">@Model.StatusVenda</dd>
+            <dt class="col-sm-3">Observacao</dt><dd class="col-sm-9">@Model.Observacao</dd>
+        </dl>
+    </div>
+</div>
+<a class="btn btn-outline-secondary mt-3" asp-action="Index">Voltar</a>

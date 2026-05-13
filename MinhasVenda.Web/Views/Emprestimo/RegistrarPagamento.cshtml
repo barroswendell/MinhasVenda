@@ -1,0 +1,35 @@
+@model PagamentoViewModel
+@{
+    ViewData["Title"] = "Registrar pagamento";
+}
+
+<div class="page-title"><h1 class="h3 mb-0">Registrar pagamento</h1></div>
+<div class="card summary-card form-shell">
+    <div class="card-body">
+        <p class="mb-3"><strong>@Model.Descricao</strong></p>
+        <div class="row g-3 mb-3">
+            <div class="col-12 col-md-4"><div class="text-muted">Total</div><strong>@Model.ValorTotal.ToString("C")</strong></div>
+            <div class="col-12 col-md-4"><div class="text-muted">Pago</div><strong>@Model.ValorPagoAtual.ToString("C")</strong></div>
+            <div class="col-12 col-md-4"><div class="text-muted">Restante</div><strong>@Model.ValorRestante.ToString("C")</strong></div>
+        </div>
+        <form asp-action="RegistrarPagamento" method="post">
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="Descricao" />
+            <input type="hidden" asp-for="ValorTotal" />
+            <input type="hidden" asp-for="ValorPagoAtual" />
+            <input type="hidden" asp-for="ValorRestante" />
+            <label asp-for="ValorPagamento" class="form-label"></label>
+            <input asp-for="ValorPagamento" class="form-control" />
+            <span asp-validation-for="ValorPagamento" class="text-danger"></span>
+            <div class="mt-4 d-grid d-sm-flex gap-2">
+                <button type="submit" class="btn btn-success">Registrar</button>
+                <a class="btn btn-outline-secondary" asp-action="Details" asp-route-id="@Model.Id">Voltar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/emprestimo/emprestimo.js" asp-append-version="true"></script>
+}

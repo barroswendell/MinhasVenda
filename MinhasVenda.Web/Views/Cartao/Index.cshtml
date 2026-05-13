@@ -1,0 +1,42 @@
+@model IEnumerable<CartaoViewModel>
+@{
+    ViewData["Title"] = "Cartoes";
+}
+
+<div class="page-title">
+    <div><h1 class="h3 mb-1">Cartoes</h1><p class="text-muted mb-0">Cartoes disponiveis para emprestimo</p></div>
+    <a class="btn btn-primary" asp-action="Create">Novo cartao</a>
+</div>
+
+<div class="card summary-card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead><tr><th>Nome</th><th>Bandeira</th><th>Limite</th><th>Fechamento</th><th>Vencimento</th><th class="text-end">Acoes</th></tr></thead>
+                <tbody>
+                    @foreach (var cartao in Model)
+                    {
+                        <tr>
+                            <td>@cartao.NomeCartao</td>
+                            <td>@cartao.Bandeira</td>
+                            <td>@cartao.Limite.ToString("C")</td>
+                            <td>@cartao.DiaFechamento</td>
+                            <td>@cartao.DiaVencimento</td>
+                            <td class="text-end table-actions">
+                                <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@cartao.Id">Detalhes</a>
+                                <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@cartao.Id">Editar</a>
+                                <form asp-action="Inativar" asp-route-id="@cartao.Id" method="post" class="d-inline form-inativar">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Inativar</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/cartao/cartao.js" asp-append-version="true"></script>
+}

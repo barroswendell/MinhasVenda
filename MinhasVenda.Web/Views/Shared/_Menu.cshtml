@@ -1,0 +1,34 @@
+<nav class="navbar navbar-expand-lg app-navbar">
+    <div class="container-fluid container-xl">
+        <a class="navbar-brand d-flex align-items-center gap-2" asp-controller="Dashboard" asp-action="Index">
+            <span class="brand-mark brand-mark-sm">MV</span>
+            <span>MinhasVenda</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav ms-auto gap-lg-1 align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" asp-controller="Dashboard" asp-action="Index">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="Cliente" asp-action="Index">Clientes</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="Produto" asp-action="Index">Produtos</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="Venda" asp-action="Index">Vendas</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="Emprestimo" asp-action="Index">Emprestimos</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="Cartao" asp-action="Index">Cartoes</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="CartaoEmprestado" asp-action="Index">Cartoes Emprestados</a></li>
+                <li class="nav-item dropdown ms-lg-2">
+                    <button class="btn btn-user dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        @User.Identity?.Name
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <form asp-controller="Conta" asp-action="Sair" method="post">
+                                <button type="submit" class="dropdown-item">Sair</button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

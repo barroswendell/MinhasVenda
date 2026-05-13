@@ -1,0 +1,24 @@
+@model VendaViewModel
+@{
+    ViewData["Title"] = "Editar venda";
+}
+
+<div class="page-title"><h1 class="h3 mb-0">Editar venda</h1></div>
+<div class="card summary-card form-shell">
+    <div class="card-body">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <partial name="_FormVenda" model="Model" />
+            <div class="mt-4 d-grid d-sm-flex gap-2">
+                <button type="submit" class="btn btn-primary">Salvar</button>
+                <a class="btn btn-outline-secondary" asp-action="Index">Voltar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/venda/venda.js" asp-append-version="true"></script>
+}

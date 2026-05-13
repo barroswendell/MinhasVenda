@@ -1,0 +1,43 @@
+@model CartaoEmprestadoViewModel
+
+<div class="row g-3">
+    <div class="col-12 col-md-6">
+        <label asp-for="ClienteId" class="form-label"></label>
+        <select asp-for="ClienteId" class="form-select" asp-items="ViewBag.Clientes"><option value="">Selecione</option></select>
+        <span asp-validation-for="ClienteId" class="text-danger"></span>
+    </div>
+    <div class="col-12 col-md-6">
+        <label asp-for="CartaoId" class="form-label"></label>
+        <select asp-for="CartaoId" class="form-select" asp-items="ViewBag.Cartoes"><option value="">Selecione</option></select>
+        <span asp-validation-for="CartaoId" class="text-danger"></span>
+    </div>
+    <div class="col-12 col-md-4">
+        <label asp-for="ValorUtilizado" class="form-label"></label>
+        <input asp-for="ValorUtilizado" class="form-control js-valor-utilizado" />
+        <span asp-validation-for="ValorUtilizado" class="text-danger"></span>
+    </div>
+    <div class="col-12 col-md-4">
+        <label asp-for="ValorPago" class="form-label"></label>
+        <input asp-for="ValorPago" class="form-control js-valor-pago" />
+        <span asp-validation-for="ValorPago" class="text-danger"></span>
+    </div>
+    <div class="col-12 col-md-4">
+        <label asp-for="ValorRestante" class="form-label"></label>
+        <input asp-for="ValorRestante" class="form-control js-valor-restante" readonly />
+    </div>
+    <div class="col-12 col-md-6">
+        <label asp-for="DataUtilizacao" class="form-label"></label>
+        <input asp-for="DataUtilizacao" class="form-control" type="date" />
+        <span asp-validation-for="DataUtilizacao" class="text-danger"></span>
+    </div>
+    <div class="col-12 col-md-6">
+        <label asp-for="DataVencimento" class="form-label"></label>
+        <input asp-for="DataVencimento" class="form-control" type="date" />
+        <span asp-validation-for="DataVencimento" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Observacao" class="form-label"></label>
+        <textarea asp-for="Observacao" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Observacao" class="text-danger"></span>
+    </div>
+</div>

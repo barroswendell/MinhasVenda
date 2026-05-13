@@ -1,0 +1,20 @@
+@model ClienteViewModel
+@{
+    ViewData["Title"] = "Detalhes do cliente";
+}
+
+<div class="page-title">
+    <h1 class="h3 mb-0">Detalhes do cliente</h1>
+    <a class="btn btn-outline-primary" asp-action="Edit" asp-route-id="@Model.Id">Editar</a>
+</div>
+
+<div class="card summary-card form-shell">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Nome</dt><dd class="col-sm-9">@Model.Nome</dd>
+            <dt class="col-sm-3">Telefone</dt><dd class="col-sm-9">@Model.Telefone</dd>
+            <dt class="col-sm-3">Status</dt><dd class="col-sm-9">@(Model.Ativo ? "Ativo" : "Inativo")</dd>
+        </dl>
+    </div>
+</div>
+<a class="btn btn-outline-secondary mt-3" asp-action="Index">Voltar</a>

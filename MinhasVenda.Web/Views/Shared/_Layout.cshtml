@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MinhasVenda</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+@{
+    var autenticado = User.Identity?.IsAuthenticated == true;
+}
+<body class="@(autenticado ? "app-body" : "login-body")">
+    @if (autenticado)
+    {
+        <header>
+            <partial name="_Menu" />
+        </header>
+    }
+
+    <main class="@(autenticado ? "container-fluid container-xl py-4 app-main" : "login-main")">
+        @if (TempData["MensagemSucesso"] is not null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @TempData["MensagemSucesso"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+            </div>
+        }
+
+        @RenderBody()
+    </main>
+
+    @if (autenticado)
+    {
+        <footer class="app-footer py-3 text-center text-muted">
+            <small>MinhasVenda - Controle financeiro simples</small>
+        </footer>
+    }
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

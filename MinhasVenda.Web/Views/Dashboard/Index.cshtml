@@ -1,0 +1,113 @@
+@using System.Globalization
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    var invariant = CultureInfo.InvariantCulture;
+}
+
+<div class="page-title">
+    <div>
+        <span class="eyebrow">Visao geral</span>
+        <h1 class="h3 mb-1">Dashboard financeiro</h1>
+        <p class="text-muted mb-0">Resumo rapido dos valores recebidos, pendentes e vencidos.</p>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-12 col-md-6 col-lg-3"><div class="card summary-card accent-purple"><div class="card-body"><div class="label">Total a receber</div><div class="value">@Model.TotalGeralAReceber.ToString("C")</div><small>Valores ainda em aberto</small></div></div></div>
+    <div class="col-12 col-md-6 col-lg-3"><div class="card summary-card accent-green"><div class="card-body"><div class="label">Ja recebido</div><div class="value">@Model.TotalGeralRecebido.ToString("C")</div><small>Entradas registradas</small></div></div></div>
+    <div class="col-12 col-md-6 col-lg-3"><div class="card summary-card accent-rose"><div class="card-body"><div class="label">Total vencido</div><div class="value">@Model.TotalGeralVencido.ToString("C")</div><small>Precisa de atencao</small></div></div></div>
+    <div class="col-12 col-md-6 col-lg-3"><div class="card summary-card accent-ink"><div class="card-body"><div class="label">Total pendente</div><div class="value">@Model.TotalGeralPendente.ToString("C")</div><small>Aguardando prazo</small></div></div></div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-12 col-xl-7">
+        <div class="card chart-card">
+            <div class="card-body">
+                <div class="section-heading">
+                    <div>
+                        <h2 class="h5 mb-1">Fluxo financeiro</h2>
+                        <p class="text-muted mb-0">Recebido, em aberto e vencido</p>
+                    </div>
+                </div>
+                <canvas class="dashboard-chart" height="260"
+                        data-chart="bars"
+                        data-labels="Recebido|A receber|Vencido"
+                        data-values="@Model.TotalGeralRecebido.ToString(invariant)|@Model.TotalGeralAReceber.ToString(invariant)|@Model.TotalGeralVencido.ToString(invariant)">
+                </canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-xl-5">
+        <div class="card chart-card">
+            <div class="card-body">
+                <div class="section-heading">
+                    <div>
+                        <h2 class="h5 mb-1">Valores em aberto</h2>
+                        <p class="text-muted mb-0">Dividido por modulo</p>
+                    </div>
+                </div>
+                <canvas class="dashboard-chart" height="260"
+                        data-chart="donut"
+                        data-labels="Vendas|Emprestimos|Cartoes"
+                        data-values="@Model.TotalFaltandoVendas.ToString(invariant)|@Model.TotalFaltandoEmprestimos.ToString(invariant)|@Model.TotalFaltandoCartoes.ToString(invariant)">
+                </canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-12 col-md-4"><div class="card metric-card"><div class="card-body"><span>Vendas</span><strong>@Model.TotalVendido.ToString("C")</strong><small>@Model.QuantidadeVendasPendentes pendentes / @Model.QuantidadeVendasVencidas vencidas</small></div></div></div>
+    <div class="col-12 col-md-4"><div class="card metric-card"><div class="card-body"><span>Emprestimos</span><strong>@Model.TotalComJuros.ToString("C")</strong><small>@Model.QuantidadeEmprestimosPendentes pendentes / @Model.QuantidadeEmprestimosVencidos vencidos</small></div></div></div>
+    <div class="col-12 col-md-4"><div class="card metric-card"><div class="card-body"><span>Cartoes emprestados</span><strong>@Model.TotalUtilizadoCartoes.ToString("C")</strong><small>@Model.QuantidadeCartoesPendentes pendentes / @Model.QuantidadeCartoesVencidos vencidos</small></div></div></div>
+</div>
+
+<div class="card table-card">
+    <div class="card-header">
+        <div>
+            <h2 class="h5 mb-1">Avisos de debito vencido</h2>
+            <p class="text-muted mb-0">Clientes com valores em atraso</p>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Telefone</th>
+                        <th>Tipo</th>
+                        <th>Valor em aberto</th>
+                        <th>Vencimento</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.AvisosDebito.Any())
+                    {
+                        <tr><td colspan="6" class="text-center text-muted py-4">Nenhum debito vencido encontrado.</td></tr>
+                    }
+                    else
+                    {
+                        foreach (var aviso in Model.AvisosDebito)
+                        {
+                            <tr>
+                                <td>@aviso.Cliente</td>
+                                <td>@aviso.Telefone</td>
+                                <td>@aviso.TipoDivida</td>
+                                <td>@aviso.ValorRestante.ToString("C")</td>
+                                <td>@aviso.DataVencimento.ToShortDateString()</td>
+                                <td><span class="badge status-danger">@aviso.Status</span></td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/dashboard/dashboard.js" asp-append-version="true"></script>
+}
